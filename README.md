@@ -81,3 +81,8 @@ Preserve `app/config.php`. Não há migration adicional. Teste login válido, se
 
 ## v1.0.7.4
 Novo cadastro aceita duas fotos opcionais no mesmo envio (5 MB por foto). O servidor valida as fotos antes de criar o registro e usa o fluxo privado de upload existente. Se o cadastro for salvo, mas um upload falhar, a tela de edição informa a falha e permite tentar novamente sem duplicar o cadastro. No WAMP configure post_max_size=12M e upload_max_filesize=5M; reinicie o Apache. O Dockerfile já ajusta esse limite. O indicador de navegação usa uma patinha e um aro animado, sem espera artificial; downloads, links externos e ampliação de imagens não acionam esse indicador. Nenhuma nova migration.
+
+
+## v1.0.7.6 — Excluir registro nas listas
+- Botão Excluir em Adoção responsável e Lista de restrição, exclusivo de administradores, com confirmação. Reutiliza o arquivamento (`deleted_at`), preservando histórico e imagens. Nenhuma migration adicional.
+- Homologação: cancelar exclusão; confirmar em ambas as listas; conferir indicadores e histórico; verificar que usuário comum não vê o botão e não pode executar a ação.

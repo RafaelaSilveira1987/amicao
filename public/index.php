@@ -333,8 +333,8 @@ function renderField(string $fieldKey, array $meta, array $record): string {
 <meta name="twitter:description" content="Proteção, cuidado e responsabilidade.">
 <meta name="twitter:image" content="https://rsdigitallab.com/amicao/assets/og-cover.jpg">
 <link rel="icon" type="image/png" href="assets/logo.png?v=1072">
-<link rel="stylesheet" href="assets/style.css?v=1074">
-<script defer src="assets/app.js?v=1074"></script>
+<link rel="stylesheet" href="assets/style.css?v=1076">
+<script defer src="assets/app.js?v=1076"></script>
 </head>
 <body>
 <?php if (!$p): ?>
@@ -462,7 +462,7 @@ function renderField(string $fieldKey, array $meta, array $record): string {
                                     <td><?= h($r['social'] ?: '—') ?></td>
                                     <td><?= h(implode(' · ', array_filter([$r['animal_type'], $r['breed'], $r['size'], $r['color']])) ?: '—') ?></td>
                                     <td><span class="tag <?= h($r['category']) ?>"><?= $r['category'] === 'adocao' ? 'Adoção' : 'Restrição' ?></span></td>
-                                    <td><div class="row-actions"><a class="action-button" href="?page=view&id=<?= h($r['id']) ?>">Visualizar</a><a class="action-button edit" href="?page=edit&id=<?= h($r['id']) ?>">Editar</a></div></td>
+                                    <td><div class="row-actions"><a class="action-button" href="?page=view&id=<?= h($r['id']) ?>">Visualizar</a><a class="action-button edit" href="?page=edit&id=<?= h($r['id']) ?>">Editar</a><?php if ($admin): ?><form method="post" class="list-delete-form" data-confirm="exclusao"><?= hidden() ?><input type="hidden" name="id" value="<?= h($r['id']) ?>"><button type="submit" class="action-button list-delete" name="action" value="archive">Excluir</button></form><?php endif; ?></div></td>
                                 </tr>
                             <?php endforeach; ?>
                             <?php if (!$rows): ?><tr><td colspan="8">Nenhum registro encontrado.</td></tr><?php endif; ?>

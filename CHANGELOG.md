@@ -108,3 +108,8 @@ Base inicial: login, perfis, listas, cadastro opcional, edição, imagens privad
 - Isola URL e chave Supabase em constantes para impedir colisão com variáveis de formulário.
 - Preserva campos de cadastro após erro de salvamento na sessão ativa.
 - Melhora diagnóstico de chave inválida. Sem migration.
+
+
+## v1.0.7.6 — Excluir registro nas listas
+- Botão Excluir em Adoção responsável e Lista de restrição, exclusivo de administradores, com confirmação. Reutiliza o arquivamento (`deleted_at`), preservando histórico e imagens. Nenhuma migration adicional.
+- Homologação: cancelar exclusão; confirmar em ambas as listas; conferir indicadores e histórico; verificar que usuário comum não vê o botão e não pode executar a ação.

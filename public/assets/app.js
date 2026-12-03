@@ -15,13 +15,14 @@ if (confirmDialog) {
       const button = event.submitter || form.querySelector('button');
       if (!button) return;
       const isArchive = button.value === 'archive';
+      const isDelete = isArchive && form.dataset.confirm === 'exclusao';
       pendingConfirm = { form, button };
-      document.getElementById('confirm-title').textContent = isArchive ? 'Arquivar cadastro?' : 'Confirmar transferência?';
+      document.getElementById('confirm-title').textContent = isDelete ? 'Excluir registro?' : isArchive ? 'Arquivar cadastro?' : 'Confirmar transferência?';
       document.getElementById('confirm-description').textContent = isArchive
-        ? 'O cadastro deixará de aparecer nas listas ativas. O histórico será preservado.'
+        ? 'O cadastro será removido das listas ativas. Os dados, as imagens e o histórico serão preservados.'
         : `${button.textContent.trim()}. Todos os dados e imagens serão preservados e a movimentação ficará registrada no histórico.`;
       const accept = document.getElementById('confirm-accept');
-      accept.textContent = isArchive ? 'Arquivar cadastro' : 'Confirmar transferência';
+      accept.textContent = isDelete ? 'Excluir registro' : isArchive ? 'Arquivar cadastro' : 'Confirmar transferência';
       accept.classList.toggle('danger', isArchive);
       confirmDialog.querySelector('.dialog-symbol').textContent = isArchive ? '!' : '↔';
       confirmDialog.showModal();
