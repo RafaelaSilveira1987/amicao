@@ -156,13 +156,13 @@ try {
                 throw new RuntimeException('Cadastro não encontrado.');
             }
             $old = $record[0]['category'];
-            if ($action === 'archive' && !$admin) {
-                throw new RuntimeException('Acesso negado.');
+            if ($action === 'archive') {
+                // A RPC confirma a operação sem retornar dados de registros arquivados.
+                $result = api('POST', 'rpc/amicao_archive_record', ['p_id' => $id, 'p_category' => $old]);
+                if ($result !== true) throw new RuntimeException('Registro indisponível ou alterado por outro usuário.');
+            } else {
+                $result = api('PATCH', 'records?id=eq.' . $id . '&category=eq.' . $old . '&deleted_at=is.null', ['category' => $old === 'adocao' ? 'restricao' : 'adocao']);
             }
-            $data = $action === 'archive'
-                ? ['deleted_at' => gmdate('c')]
-                : ['category' => $old === 'adocao' ? 'restricao' : 'adocao'];
-            $result = api('PATCH', 'records?id=eq.' . $id . '&category=eq.' . $old . '&deleted_at=is.null', $data);
             if (!$result) {
                 throw new RuntimeException('Registro alterado por outro usuário.');
             }
@@ -333,8 +333,8 @@ function renderField(string $fieldKey, array $meta, array $record): string {
 <meta name="twitter:description" content="Proteção, cuidado e responsabilidade.">
 <meta name="twitter:image" content="https://rsdigitallab.com/amicao/assets/og-cover.jpg">
 <link rel="icon" type="image/png" href="assets/logo.png?v=1072">
-<link rel="stylesheet" href="assets/style.css?v=1076">
-<script defer src="assets/app.js?v=1076"></script>
+<link rel="stylesheet" href="assets/style.css?v=1077">
+<script defer src="assets/app.js?v=1077"></script>
 </head>
 <body>
 <?php if (!$p): ?>
@@ -462,7 +462,7 @@ function renderField(string $fieldKey, array $meta, array $record): string {
                                     <td><?= h($r['social'] ?: '—') ?></td>
                                     <td><?= h(implode(' · ', array_filter([$r['animal_type'], $r['breed'], $r['size'], $r['color']])) ?: '—') ?></td>
                                     <td><span class="tag <?= h($r['category']) ?>"><?= $r['category'] === 'adocao' ? 'Adoção' : 'Restrição' ?></span></td>
-                                    <td><div class="row-actions"><a class="action-button" href="?page=view&id=<?= h($r['id']) ?>">Visualizar</a><a class="action-button edit" href="?page=edit&id=<?= h($r['id']) ?>">Editar</a><?php if ($admin): ?><form method="post" class="list-delete-form" data-confirm="exclusao"><?= hidden() ?><input type="hidden" name="id" value="<?= h($r['id']) ?>"><button type="submit" class="action-button list-delete" name="action" value="archive">Excluir</button></form><?php endif; ?></div></td>
+                                    <td><div class="row-actions"><a class="action-button" href="?page=view&id=<?= h($r['id']) ?>">Visualizar</a><a class="action-button edit" href="?page=edit&id=<?= h($r['id']) ?>">Editar</a><form method="post" class="list-delete-form" data-confirm="exclusao"><?= hidden() ?><input type="hidden" name="id" value="<?= h($r['id']) ?>"><button type="submit" class="action-button list-delete" name="action" value="archive">Excluir</button></form></div></td>
                                 </tr>
                             <?php endforeach; ?>
                             <?php if (!$rows): ?><tr><td colspan="8">Nenhum registro encontrado.</td></tr><?php endif; ?>
@@ -549,7 +549,7 @@ function renderField(string $fieldKey, array $meta, array $record): string {
                 </form>
             </section>
             <?php if ($id): ?>
-                <section class="panel"><h2>Movimentação</h2><form method="post" class="actions" data-confirm="movimentacao"><?= hidden() ?><input type="hidden" name="id" value="<?= h($id) ?>"><button name="action" value="transfer">Transferir para <?= $cat === 'adocao' ? 'restrição' : 'adoção' ?></button><?php if ($admin): ?><button class="danger" name="action" value="archive">Arquivar cadastro</button><?php endif; ?></form></section>
+                <section class="panel"><h2>Movimentação</h2><form method="post" class="actions" data-confirm="movimentacao"><?= hidden() ?><input type="hidden" name="id" value="<?= h($id) ?>"><button name="action" value="transfer">Transferir para <?= $cat === 'adocao' ? 'restrição' : 'adoção' ?></button><button class="danger" name="action" value="archive">Arquivar cadastro</button></form></section>
                 <?php try { if ($galleryError !== null) throw new RuntimeException($galleryError); $images = $r['record_images'] ?? []; ?>
                 <section class="panel">
                     <div class="section-head"><h2>Imagens</h2><span class="muted"><?= count($images) ?>/2 imagem(ns)</span></div>

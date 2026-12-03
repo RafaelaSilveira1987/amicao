@@ -113,3 +113,8 @@ Base inicial: login, perfis, listas, cadastro opcional, edição, imagens privad
 ## v1.0.7.6 — Excluir registro nas listas
 - Botão Excluir em Adoção responsável e Lista de restrição, exclusivo de administradores, com confirmação. Reutiliza o arquivamento (`deleted_at`), preservando histórico e imagens. Nenhuma migration adicional.
 - Homologação: cancelar exclusão; confirmar em ambas as listas; conferir indicadores e histórico; verificar que usuário comum não vê o botão e não pode executar a ação.
+
+## v1.0.7.7 — Exclusão por usuários ativos
+- Execute database/migration-v1.0.7.7.sql antes da publicação (não execute schema.sql em banco existente).
+- Administradores e usuários comuns ativos podem excluir nas duas listas e arquivar na edição. Confirmação e histórico preservados. A RPC restrita usa o token do usuário, sem chave administrativa, e não retorna dados arquivados. RLS de leitura e edição permanece inalterada. Usuários comuns não consultam registros arquivados nem seu histórico; administradores mantêm a auditoria. Não há exclusão física.
+- Teste com dados fictícios: admin e usuário ativo nas duas listas, cancelamento, indicadores, histórico administrativo, tentativa repetida, conta inativa e acesso anônimo negados; confirmar que gestão de usuários permanece administrativa. Integração real pendente.
